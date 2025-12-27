@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex items-center gap-3 mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 dark:text-white"><i data-feather="book" class="inline w-6 h-6 mr-2"></i>ชั้นหนังสือของฉัน</h1>
+        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold">{{ favorites.count }} เรื่อง</span>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        {% for fav in favorites %}
+        <div class="group relative">
+            <a href="{% url 'novel_detail' fav.novel.id %}" class="block">
+                <div class="aspect-[2/3] rounded-xl overflow-hidden shadow-md mb-3 relative">
+                    {% if fav.novel.cover_image %}
+                        <img src="{{ fav.novel.cover_image.url }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    {% else %}
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">No Cover</div>
+                    {% endif %}
+                    
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold border border-white px-3 py-1 rounded-full">อ่านต่อ</span>
+                    </div>
+                </div>
+            </a>
+            
+            <h3 class="font-bold text-gray-800 dark:text-gray-100 truncate text-sm mb-1">
+                {{ fav.novel.title }}
+            </h3>
+            
+            <div class="flex justify-between items-center text-xs text-gray-500">
+                <span>ตอนล่าสุด #{{ fav.novel.chapters.last.chapter_number|default:"-" }}</span>
+                <a href="{% url 'toggle_favorite' fav.novel.id %}" class="text-red-400 hover:text-red-600" title="ลบออกจากชั้น">
+                    🗑️
+                </a>
+            </div>
+        </div>
+        {% empty %}
+            <div class="col-span-full py-20 text-center text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-xl border border-dashed border-gray-200 dark:border-gray-700">
+                <div class="text-5xl mb-4"><i data-feather="archive" class="mx-auto w-12 h-12"></i></div>
+                <p class="text-lg">ชั้นหนังสือยังว่างเปล่า</p>
+                <a href="{% url 'home' %}" class="text-indigo-600 hover:underline mt-2 inline-block">ไปหาอะไรอ่านกันเถอะ</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

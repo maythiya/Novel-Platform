@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto" x-data="{ fontSize: 18 }">
+    <div class="mb-6 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+        <a href="{% url 'novel_detail' novel.id %}" class="hover:text-indigo-600 flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            กลับหน้าเรื่อง
+        </a>
+        <div class="flex items-center gap-2 bg-white dark:bg-gray-800 rounded-full px-3 py-1 shadow-sm border border-gray-200 dark:border-gray-700">
+            <button @click="fontSize = Math.max(14, fontSize - 2)" class="p-1 hover:text-indigo-600">A-</button>
+            <span class="text-xs w-4 text-center" x-text="fontSize"></span>
+            <button @click="fontSize = Math.min(24, fontSize + 2)" class="p-1 hover:text-indigo-600">A+</button>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg md:p-12 p-6 border border-gray-100 dark:border-gray-700 min-h-screen">
+        <h1 class="text-2xl md:text-4xl font-bold text-center text-gray-800 dark:text-gray-100 mb-2 font-serif">{{ chapter.title }}</h1>
+        <p class="text-center text-gray-400 mb-10 text-sm">ตอนที่ {{ chapter.chapter_number }}</p>
+
+        <div class="flex justify-between items-center mb-10 border-b border-gray-100 dark:border-gray-700 pb-6">
+            {% if prev_chapter %}
+                <a href="{% url 'chapter_read' prev_chapter.id %}" class="text-gray-500 hover:text-indigo-600">« ก่อนหน้า</a>
+            {% else %}
+                <span class="text-gray-300 cursor-not-allowed">« ก่อนหน้า</span>
+            {% endif %}
+            
+            {% if next_chapter %}
+                <a href="{% url 'chapter_read' next_chapter.id %}" class="text-gray-500 hover:text-indigo-600">ถัดไป »</a>
+            {% else %}
+                <span class="text-gray-300 cursor-not-allowed">ถัดไป »</span>
+            {% endif %}
+        </div>
+
+        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-300 leading-loose font-reading" :style="`font-size: ${fontSize}px; line-height: 2;`">
+            {{ chapter.content|linebreaks }}
+        </div>
+    </div>
+
+    <div class="flex justify-between items-center mt-8 mb-12 px-4">
+        {% if prev_chapter %}
+            <a href="{% url 'chapter_read' prev_chapter.id %}" class="px-6 py-3 rounded-full bg-white shadow hover:shadow-md hover:text-indigo-600 transition dark:bg-gray-800 dark:text-gray-200">&larr; ตอนก่อนหน้า</a>
+        {% else %}<div></div>{% endif %}
+
+        {% if next_chapter %}
+            <a href="{% url 'chapter_read' next_chapter.id %}" class="px-6 py-3 rounded-full bg-indigo-600 text-white shadow hover:bg-indigo-700 hover:shadow-lg transition">ตอนต่อไป &rarr;</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

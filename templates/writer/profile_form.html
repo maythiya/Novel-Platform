@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <a href="{% url 'dashboard' %}" class="text-gray-500 hover:text-indigo-600 flex items-center gap-1 text-sm">
+            &larr; กลับไปหน้าแดชบอร์ด
+        </a>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+            <h1 class="text-xl font-bold text-gray-800 dark:text-white">แก้ไขข้อมูลส่วนตัว 👤</h1>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data" class="p-8 space-y-6">
+            {% csrf_token %}
+            
+            <div class="flex items-center gap-6">
+                <div class="w-24 h-24 rounded-full bg-gray-200 overflow-hidden flex-shrink-0 border-4 border-indigo-50">
+                    {% if form.instance.profile_image %}
+                        <img src="{{ form.instance.profile_image.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 text-2xl font-bold">
+                            {{ user.username|slice:":1" }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">รูปโปรไฟล์</label>
+                    {{ form.profile_image }}
+                    <p class="text-xs text-gray-400 mt-1">รองรับไฟล์ .jpg, .png</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="col-span-full">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">นามปากกา (Pen Name)</label>
+                    {{ form.pen_name }}
+                    <p class="text-xs text-gray-400 mt-1">ชื่อที่จะแสดงให้นักอ่านเห็นแทน Username</p>
+                </div>
+
+                <div class="col-span-full">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">แนะนำตัว (Bio)</label>
+                    {{ form.bio }}
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Facebook URL</label>
+                    {{ form.facebook_link }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Twitter / X URL</label>
+                    {{ form.twitter_link }}
+                </div>
+            </div>
+
+            <div class="pt-4 flex gap-4">
+                <button type="submit" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition">
+                    บันทึกข้อมูล
+                </button>
+                <a href="{% url 'dashboard' %}" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300 transition">
+                    ยกเลิก
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

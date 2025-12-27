@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    
+    <div class="mb-6">
+        <a href="{% url 'dashboard' %}" class="text-gray-500 hover:text-indigo-600 flex items-center gap-1 text-sm">
+            &larr; กลับไปหน้าแดชบอร์ด
+        </a>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+            <h1 class="text-xl font-bold text-gray-800 dark:text-white">{{ title }}</h1>
+        </div>
+        
+        <div class="p-8">
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <p class="text-xs text-gray-500">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                        <p class="text-xs text-red-500">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="pt-4 flex gap-4">
+                    <button type="submit" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition">
+                        บันทึกข้อมูล
+                    </button>
+                    <a href="{% url 'dashboard' %}" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-gray-700 dark:text-gray-300 transition">
+                        ยกเลิก
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% if novel %}
+    <div class="mt-12">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">จัดการตอน ({{ chapters.count }})</h2>
+            <a href="{% url 'add_chapter' novel.id %}" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow transition flex items-center gap-2 text-sm font-bold">
+                + เขียนตอนใหม่
+            </a>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 dark:bg-gray-700/50 text-gray-500 dark:text-gray-400 text-xs uppercase">
+                    <tr>
+                        <th class="p-4">ตอนที่</th>
+                        <th class="p-4">ชื่อตอน</th>
+                        <th class="p-4">วันที่ลง</th>
+                        <th class="p-4 text-center">ยอดวิว</th>
+                        <th class="p-4"></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-sm">
+                    {% for chapter in chapters %}
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition">
+                        <td class="p-4 font-mono text-gray-500">#{{ chapter.chapter_number }}</td>
+                        <td class="p-4 font-medium text-gray-800 dark:text-gray-200">{{ chapter.title }}</td>
+                        <td class="p-4 text-gray-500">{{ chapter.published_at|date:"d/m/Y" }}</td>
+                        <td class="p-4 text-center text-gray-500">{{ chapter.views }}</td>
+                        <td class="p-4 text-right">
+                            <a href="#" class="text-indigo-600 hover:underline mr-3">แก้ไข</a>
+                            <a href="{% url 'chapter_read' chapter.id %}" target="_blank" class="text-gray-400 hover:text-gray-600">👀</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="p-8 text-center text-gray-400">ยังไม่มีตอน กดปุ่ม "เขียนตอนใหม่" ด้านบนเพื่อเริ่มเขียน</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

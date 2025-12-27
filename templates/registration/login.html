@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center py-12">
+    
+    <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+        
+        <div class="bg-indigo-600 p-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-2">ยินดีต้อนรับกลับ! 👋</h2>
+            <p class="text-indigo-100 opacity-90">เข้าสู่ระบบเพื่อจัดการงานเขียนของคุณ</p>
+        </div>
+
+        <div class="p-8">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                {% if request.GET.next %}
+                    <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% endif %}
+
+                {% for field in form %}
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="text-xs text-red-500 mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-lg transition transform hover:-translate-y-0.5">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                ยังไม่มีบัญชีนักเขียน? 
+                <a href="{% url 'register' %}" class="text-indigo-600 font-bold hover:underline">สมัครสมาชิกที่นี่</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
